@@ -3,849 +3,737 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PURE ORGANIC — 100% Natural • Chemical-Free • Farm Fresh</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>PURE ORGANIC — Direct Order Price List</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF3E0',
-            parchment: '#F3E5C2',
-            parchmentLight: '#F7EDD4',
-            forest: '#233D18',
-            forestDark: '#192C11',
-            leaf: '#4A6728',
-            gold: '#C5A059',
-            goldLight: '#DFC388',
-          },
-          fontFamily: {
-            serifDisplay: ['"Cinzel"', '"Playfair Display"', 'Georgia', 'serif'],
-            serifSub: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Custom subtle background texture & scrollbar suppression */
-    body {
-      background-color: #FAF3E0;
-      color: #233D18;
-      background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 0);
-      background-size: 22px 22px;
+    :root {
+      --bg-cream: #FAF3E0;
+      --bg-parchment: #F3E5C2;
+      --card-bg: #FFFDF7;
+      --forest-dark: #1B3012;
+      --forest: #233D18;
+      --forest-light: #355826;
+      --gold: #C5A059;
+      --gold-light: #E2C785;
+      --text-main: #1F291A;
+      --text-muted: #5A6652;
+      --border-soft: #E5D4AD;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      padding-bottom: 115px;
+      line-height: 1.5;
+    }
+
+    /* Header / Masthead */
+    header {
+      background: linear-gradient(180deg, #F6E9C8 0%, var(--bg-cream) 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 28px 16px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .leaf-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      color: var(--forest);
+      font-size: 1.25rem;
+    }
+
+    .leaf-line {
+      width: 48px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--forest-light);
+      letter-spacing: 0.04em;
+    }
+
+    .promo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .promo-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Sticky Search & Category Filter */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 243, 224, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      background: var(--card-bg);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(35, 61, 24, 0.12);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 10px;
       scrollbar-width: none;
     }
 
-    /* Smooth card hover & tap states */
-    .product-card {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .product-card:hover {
-      border-color: #C5A059;
-      box-shadow: 0 6px 18px -4px rgba(35, 61, 24, 0.12);
+    .category-tabs::-webkit-scrollbar {
+      display: none;
     }
 
-    /* Print optimization */
-    @media print {
-      body {
-        background: #FAF3E0 !important;
-        background-image: none !important;
-        padding-bottom: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .product-card {
-        break-inside: avoid;
-        box-shadow: none !important;
-      }
+    .cat-btn {
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--card-bg);
+      color: var(--forest);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--forest);
+      color: #FAF3E0;
+      border-color: var(--forest);
+    }
+
+    /* Catalog Sections */
+    main {
+      padding: 16px;
+    }
+
+    .category-section {
+      margin-bottom: 26px;
+    }
+
+    .category-header {
+      background: var(--bg-parchment);
+      border: 1px solid var(--gold);
+      border-left: 5px solid var(--forest);
+      border-radius: 8px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--forest);
+      letter-spacing: 0.05em;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(35, 61, 24, 0.05);
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .product-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Pack Size Pills (for Multi-Pack Acharz items) */
+    .variant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .variant-pill {
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--forest);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .variant-pill.active {
+      background: var(--forest);
+      color: #FAF3E0;
+      border-color: var(--forest);
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--forest);
+      margin-top: 6px;
+    }
+
+    /* Quantity Stepper */
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn {
+      background: var(--forest);
+      color: #FAF3E0;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      background: var(--bg-parchment);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .stepper button {
+      background: transparent;
+      border: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 1rem;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--forest);
+    }
+
+    /* Footer Info */
+    .store-footer {
+      text-align: center;
+      padding: 20px 16px;
+      margin-top: 12px;
+      border-top: 1px dashed var(--gold);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .store-footer strong {
+      color: var(--forest);
+    }
+
+    /* Sticky Bottom WhatsApp Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--forest-dark);
+      color: #FAF3E0;
+      border-top: 2px solid var(--gold);
+      padding: 12px 16px;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .cart-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .delivery-note {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+    }
+
+    .cart-total {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .wa-btn {
+      background: #25D366;
+      color: #0B2614;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-btn.disabled {
+      background: #465940;
+      color: #B8C4B0;
+      pointer-events: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-forest selection:text-cream pb-32">
+<body>
 
-  <!-- Top Decorative Gold Accent Strip -->
-  <div class="h-1.5 w-full bg-gradient-to-r from-forest via-gold to-forest"></div>
-
-  <!-- =========================================================
-       HEADER MASTHEAD (FLYER-INSPIRED)
-       ========================================================= -->
-  <header class="relative pt-6 pb-4 px-4 sm:px-6 max-w-5xl mx-auto w-full text-center">
-    <!-- Botanical Leaf Emblem -->
-    <div class="flex items-center justify-center gap-3 mb-1.5">
-      <span class="h-[1.5px] w-12 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
-      <svg class="w-9 h-9 text-forest drop-shadow-sm" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Left Leaf -->
-        <path d="M31 44C21 43 12 34 12 20C24 20 32 28 31 44Z" fill="#233D18"/>
-        <path d="M31 44C24 36 19 29 15 23" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
-        <!-- Right Leaf -->
-        <path d="M33 44C43 43 52 34 52 20C40 20 32 28 33 44Z" fill="#4A6728"/>
-        <path d="M33 44C40 36 45 29 49 23" stroke="#FAF3E0" stroke-width="1.5" stroke-linecap="round"/>
-        <!-- Stem -->
-        <path d="M32 43V52" stroke="#233D18" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-      <span class="h-[1.5px] w-12 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+  <header>
+    <div class="leaf-badge">
+      <span class="leaf-line"></span>
+      <span>🌿</span>
+      <span class="leaf-line"></span>
     </div>
-
-    <!-- Brand Name -->
-    <h1 class="font-serifDisplay text-3xl sm:text-5xl font-extrabold tracking-wider text-forest drop-shadow-[0_1px_0_rgba(255,255,255,0.7)]">
-      PURE ORGANIC
-    </h1>
-
-    <!-- Tagline -->
-    <div class="mt-1.5 flex items-center justify-center gap-2 sm:gap-3">
-      <span class="hidden sm:inline-block h-[1px] w-10 bg-gold"></span>
-      <p class="font-serifSub text-sm sm:text-lg font-semibold tracking-wide text-forest">
-        100% Natural <span class="text-gold mx-1">•</span> Chemical-Free <span class="text-gold mx-1">•</span> Farm Fresh
-      </p>
-      <span class="hidden sm:inline-block h-[1px] w-10 bg-gold"></span>
-    </div>
-
-    <!-- Highlight Banner -->
-    <div class="mt-4 bg-parchment/95 border border-gold/80 rounded-2xl px-3.5 py-2.5 shadow-sm max-w-3xl mx-auto">
-      <p class="text-xs sm:text-sm font-semibold text-forest leading-relaxed">
-        All prices are below online store rates.
-        <span class="text-gold mx-1.5">•</span>
-        <span class="underline decoration-gold decoration-2 underline-offset-2">FREE DELIVERY ON ORDERS ABOVE RS. 500</span>
-        <span class="text-gold mx-1.5">•</span>
-        100% ADVANCE BEFORE DISPATCH
-      </p>
+    <h1>PURE ORGANIC</h1>
+    <p class="tagline">100% Natural • Chemical-Free • Farm Fresh</p>
+    <div class="promo-pills">
+      <span class="promo-pill">🚚 Delivery Across India</span>
+      <span class="promo-pill">✨ Free Delivery Above ₹500</span>
+      <span class="promo-pill">🏷️ Below Online Store Rates</span>
     </div>
   </header>
 
-  <!-- =========================================================
-       STICKY SEARCH & CATEGORY FILTER BAR
-       ========================================================= -->
-  <div class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-y border-gold/40 shadow-sm no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
-      <!-- Search + Print/Reset Controls -->
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-leaf absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search products (e.g., Ghee, Dhokla, Papad, Achar, Masala)..."
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white/90 border border-gold/70 text-sm text-forest placeholder-forest/50 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-parchment text-forest hover:bg-gold/30 flex items-center justify-center text-xs font-bold"
-          >
-            ✕
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onclick="window.print()"
-          title="Print or Save as PDF"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-parchment border border-gold/70 text-xs font-semibold text-forest hover:bg-gold/25 transition shrink-0"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
-          </svg>
-          Print List
-        </button>
-      </div>
-
-      <!-- Horizontal Scrollable Category Filter Pills -->
-      <nav id="categoryPills" aria-label="Product Categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <!-- Populated dynamically via JS -->
-      </nav>
+  <div class="controls-bar">
+    <div class="container">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search products (e.g., Ghee, Dhokla, Papad, Achar, Masala...)" />
+      <div class="category-tabs" id="categoryTabs"></div>
     </div>
   </div>
 
-  <!-- =========================================================
-       MAIN PRODUCT CATALOG
-       ========================================================= -->
-  <main id="catalogContainer" class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 pt-5 pb-8 space-y-8">
-    <!-- Categories and product cards rendered here via JS -->
-  </main>
+  <main class="container" id="catalogContainer"></main>
 
-  <!-- Empty Search State -->
-  <div id="emptyState" class="hidden max-w-md mx-auto text-center py-14 px-4">
-    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-parchment border border-gold flex items-center justify-center text-2xl">
-      🌿
-    </div>
-    <h3 class="font-serifSub text-lg font-bold text-forest">No matching products found</h3>
-    <p class="text-sm text-forest/75 mt-1">Try searching with a different keyword or reset the category filter.</p>
-    <button
-      type="button"
-      id="resetFiltersBtn"
-      class="mt-4 px-5 py-2 rounded-xl bg-forest text-cream text-sm font-semibold hover:bg-forestDark transition"
-    >
-      Show All Products
-    </button>
-  </div>
-
-  <!-- =========================================================
-       FOOTER BANNER
-       ========================================================= -->
-  <footer class="max-w-5xl mx-auto w-full px-4 sm:px-6 mt-4 mb-6">
-    <div class="rounded-2xl bg-forest text-cream border-2 border-gold px-4 py-4 text-center shadow-md">
-      <div class="flex items-center justify-center gap-2.5 sm:gap-4">
-        <span class="text-gold text-base sm:text-lg">❖</span>
-        <a
-          href="https://wa.me/919870415170"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-serifDisplay text-base sm:text-xl font-bold tracking-wider text-cream hover:text-goldLight transition"
-        >
-          DM FOR ORDERS : 9870415170
-        </a>
-        <span class="text-gold text-base sm:text-lg">❖</span>
-      </div>
-      <p class="text-[11px] sm:text-xs text-cream/80 mt-1">
-        100% Natural • Chemical-Free • Farm Fresh — Direct Customer Price List
-      </p>
-    </div>
+  <footer class="container store-footer">
+    <p><strong>DELIVERY ACROSS INDIA</strong></p>
+    <p><strong>FREE DELIVERY ON ORDERS ABOVE RS. 500 • 100% ADVANCE BEFORE DISPATCH</strong></p>
+    <p>All prices are below online store rates.</p>
+    <p style="margin-top:6px;">Direct Orders &amp; Enquiries: <strong>+91 98704 15170</strong></p>
   </footer>
 
-  <!-- =========================================================
-       STICKY BOTTOM WHATSAPP ORDER SUMMARY BAR
-       ========================================================= -->
-  <div
-    id="orderBar"
-    class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-300 ease-out no-print"
-  >
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 pb-3">
-      <div class="bg-forest text-cream rounded-2xl border-2 border-gold shadow-2xl overflow-hidden">
-        <!-- Free Delivery Progress Strip -->
-        <div id="deliveryBanner" class="bg-forestDark/90 px-4 py-1.5 border-b border-gold/30 flex items-center justify-between gap-2 text-xs">
-          <span id="deliveryText" class="font-medium text-goldLight">
-            Add ₹500 more for FREE delivery
-          </span>
-          <div class="w-24 sm:w-36 h-1.5 bg-cream/15 rounded-full overflow-hidden shrink-0">
-            <div id="deliveryProgress" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- Cart Summary & CTA -->
-        <div class="px-4 py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              id="toggleCartModalBtn"
-              class="text-left group focus:outline-none"
-              title="View selected items"
-            >
-              <div class="flex items-center gap-1.5">
-                <span id="cartCountBadge" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gold text-forest text-xs font-extrabold">
-                  0 Items
-                </span>
-                <span class="text-[11px] text-cream/75 underline group-hover:text-goldLight">View list</span>
-              </div>
-              <div class="text-lg sm:text-xl font-bold text-cream mt-0.5">
-                Subtotal: <span id="cartSubtotal" class="text-goldLight">₹0</span>
-              </div>
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              id="clearCartBtn"
-              class="px-2.5 py-2.5 rounded-xl border border-cream/25 text-xs font-medium text-cream/80 hover:text-cream hover:bg-cream/10 transition"
-              title="Clear all items"
-            >
-              Clear
-            </button>
-
-            <button
-              type="button"
-              id="whatsappOrderBtn"
-              class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-forestDark font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer"
-            >
-              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-              </svg>
-              <span>Order on WhatsApp</span>
-            </button>
-          </div>
-        </div>
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <div class="delivery-note" id="deliveryStatus">Add ₹500 more for FREE Delivery</div>
+        <div class="cart-total" id="cartSummary">0 Items • ₹0</div>
       </div>
+      <button id="whatsappBtn" class="wa-btn disabled" onclick="sendWhatsAppOrder()">
+        Order on WhatsApp
+      </button>
     </div>
   </div>
 
-  <!-- =========================================================
-       CART REVIEW DRAWER / MODAL
-       ========================================================= -->
-  <div
-    id="cartModal"
-    class="hidden fixed inset-0 z-50 bg-forestDark/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 no-print"
-  >
-    <div class="bg-cream w-full max-w-lg rounded-t-3xl sm:rounded-2xl border-2 border-gold shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
-      <!-- Modal Header -->
-      <div class="bg-forest text-cream px-5 py-3.5 flex items-center justify-between border-b border-gold/50">
-        <div>
-          <h3 class="font-serifDisplay text-base sm:text-lg font-bold tracking-wide">Your Order Summary</h3>
-          <p class="text-xs text-goldLight">Review quantities before sending on WhatsApp</p>
-        </div>
-        <button
-          type="button"
-          id="closeCartModalBtn"
-          class="w-8 h-8 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center text-cream font-bold"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Modal Items List -->
-      <div id="cartModalItems" class="p-4 overflow-y-auto divide-y divide-gold/30 flex-1 space-y-2">
-        <!-- Injected dynamically -->
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="bg-parchment px-5 py-3.5 border-t border-gold/60 space-y-2.5">
-        <div class="flex items-center justify-between text-sm font-semibold text-forest">
-          <span>Delivery Charges:</span>
-          <span id="modalDeliveryStatus">FREE above ₹500</span>
-        </div>
-        <div class="flex items-center justify-between text-base font-extrabold text-forest">
-          <span>Total Payable:</span>
-          <span id="modalTotalAmount" class="text-lg">₹0</span>
-        </div>
-        <button
-          type="button"
-          id="modalWhatsappBtn"
-          class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-forestDark font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition"
-        >
-          <span>Send Order on WhatsApp (9870415170)</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       APPLICATION DATA & INTERACTIVE LOGIC
-       ========================================================= -->
   <script>
-    // Complete Product Catalog Data
+    const PHONE_NUMBER = "919870415170";
+
     const PRODUCTS = [
-      // INSTANT - READYMIX
-      { id: 'rm-1', category: 'Instant - Readymix', name: 'Cake Mix - Pineapple', variants: [{ size: '250g', price: 95 }] },
-      { id: 'rm-2', category: 'Instant - Readymix', name: 'Cake Mix - Vanilla', variants: [{ size: '250g', price: 95 }] },
-      { id: 'rm-3', category: 'Instant - Readymix', name: 'Cake Mix - Chocolate', variants: [{ size: '250g', price: 95 }] },
-      { id: 'rm-4', category: 'Instant - Readymix', name: 'Khaman Dhokla Mix', variants: [{ size: '200g', price: 75 }] },
-      { id: 'rm-5', category: 'Instant - Readymix', name: 'Jalebi Mix', variants: [{ size: '200g', price: 95 }] },
-      { id: 'rm-6', category: 'Instant - Readymix', name: 'Dahi Vada Mix', variants: [{ size: '200g', price: 105 }] },
-      { id: 'rm-7', category: 'Instant - Readymix', name: 'Sambhar Vada Mix', variants: [{ size: '200g', price: 105 }] },
-      { id: 'rm-8', category: 'Instant - Readymix', name: 'Upma Mix', variants: [{ size: '200g', price: 105 }] },
-      { id: 'rm-9', category: 'Instant - Readymix', name: 'Khichadi/Gatta Pulav Mix', variants: [{ size: '200g', price: 105 }] },
-      { id: 'rm-10', category: 'Instant - Readymix', name: 'Idli Mix', variants: [{ size: '200g', price: 75 }] },
-      { id: 'rm-11', category: 'Instant - Readymix', name: 'Instant Coffee', variants: [{ size: '100g', price: 55 }] },
-      { id: 'rm-12', category: 'Instant - Readymix', name: 'Panipuri Mix Mitha', variants: [{ size: '100g', price: 75 }] },
-      { id: 'rm-13', category: 'Instant - Readymix', name: 'Panipuri Mix Spicy', variants: [{ size: '100g', price: 75 }] },
-      { id: 'rm-14', category: 'Instant - Readymix', name: 'Chakli Mix', variants: [{ size: '500g', price: 135 }] },
-      { id: 'rm-15', category: 'Instant - Readymix', name: 'Mathri Mix', variants: [{ size: '500g', price: 105 }] },
-      { id: 'rm-16', category: 'Instant - Readymix', name: 'Bafla Readymix', variants: [{ size: '1000g', price: 95 }] },
+      // INSTANT - READYMIX (17)
+      { id: 1, category: "Instant - Readymix", name: "Cake Mix - Pineapple", variants: [{ size: "250g", price: 95 }] },
+      { id: 2, category: "Instant - Readymix", name: "Cake Mix - Vanilla", variants: [{ size: "250g", price: 95 }] },
+      { id: 3, category: "Instant - Readymix", name: "Cake Mix - Choclate", variants: [{ size: "250g", price: 95 }] },
+      { id: 4, category: "Instant - Readymix", name: "Khaman Dhokla Mix", variants: [{ size: "200g", price: 75 }] },
+      { id: 5, category: "Instant - Readymix", name: "Jalebi Mix", variants: [{ size: "200g", price: 95 }] },
+      { id: 6, category: "Instant - Readymix", name: "Dahi Vada Mix", variants: [{ size: "200g", price: 105 }] },
+      { id: 7, category: "Instant - Readymix", name: "Sambhar Vada Mix", variants: [{ size: "200g", price: 105 }] },
+      { id: 8, category: "Instant - Readymix", name: "Upma Mix", variants: [{ size: "200g", price: 105 }] },
+      { id: 9, category: "Instant - Readymix", name: "Khichadi/Gatta Pulav Mix", variants: [{ size: "200g", price: 105 }] },
+      { id: 10, category: "Instant - Readymix", name: "Idli Mix", variants: [{ size: "200g", price: 75 }] },
+      { id: 11, category: "Instant - Readymix", name: "Instant Coffee", variants: [{ size: "100g", price: 55 }] },
+      { id: 12, category: "Instant - Readymix", name: "Panipuri Mix Mitha", variants: [{ size: "100g", price: 75 }] },
+      { id: 13, category: "Instant - Readymix", name: "Panipuri Mix Spicy", variants: [{ size: "100g", price: 75 }] },
+      { id: 14, category: "Instant - Readymix", name: "Chakli Mix", variants: [{ size: "500g", price: 135 }] },
+      { id: 15, category: "Instant - Readymix", name: "Mathri Mix", variants: [{ size: "500g", price: 105 }] },
+      { id: 16, category: "Instant - Readymix", name: "Bafla Readymix", variants: [{ size: "1000g", price: 95 }] },
+      { id: 17, category: "Instant - Readymix", name: "Poha Mix", variants: [{ size: "80g", price: 55 }] },
 
-      // PAPAD
-      { id: 'pp-1', category: 'Papad', name: 'Papad Moong 9 Inch', variants: [{ size: '500g', price: 150 }] },
-      { id: 'pp-2', category: 'Papad', name: 'Papad Moong 5 Inch', variants: [{ size: '200g', price: 65 }] },
-      { id: 'pp-3', category: 'Papad', name: 'Papad Udad 9 Inch', variants: [{ size: '500g', price: 150 }] },
-      { id: 'pp-4', category: 'Papad', name: 'Papad Udad 5 Inch', variants: [{ size: '200g', price: 65 }] },
+      // PAPAD (4)
+      { id: 18, category: "Papad", name: "Papad Moong 9Inch", variants: [{ size: "500g", price: 150 }] },
+      { id: 19, category: "Papad", name: "Papad Moong 5Inch", variants: [{ size: "200g", price: 65 }] },
+      { id: 20, category: "Papad", name: "Papad Udad 9Inch", variants: [{ size: "500g", price: 150 }] },
+      { id: 21, category: "Papad", name: "Papad Udad 5Inch", variants: [{ size: "200g", price: 65 }] },
 
-      // CHUTNEYS
-      { id: 'ch-1', category: 'Chutneys', name: 'Karla Chutney', variants: [{ size: '100g', price: 65 }] },
-      { id: 'ch-2', category: 'Chutneys', name: 'Shengdana Chutney', variants: [{ size: '100g', price: 65 }] },
-      { id: 'ch-3', category: 'Chutneys', name: 'Tilli Chutney', variants: [{ size: '100g', price: 65 }] },
+      // CHUTNEYS (3)
+      { id: 22, category: "Chutneys", name: "Karla Chutney", variants: [{ size: "100g", price: 65 }] },
+      { id: 23, category: "Chutneys", name: "Shengdana Chutney", variants: [{ size: "100g", price: 65 }] },
+      { id: 24, category: "Chutneys", name: "Tilli Chutney", variants: [{ size: "100g", price: 65 }] },
 
-      // UPWAS
-      { id: 'up-1', category: 'Upwas', name: 'Sabudana Kurdai', variants: [{ size: '200g', price: 85 }] },
-      { id: 'up-2', category: 'Upwas', name: 'Sabudana Aloo Kurdai', variants: [{ size: '200g', price: 85 }] },
+      // UPWAS (2)
+      { id: 25, category: "Upwas", name: "Sabudana Kurdai", variants: [{ size: "200g", price: 85 }] },
+      { id: 26, category: "Upwas", name: "Sabudana Aloo Kurdai", variants: [{ size: "200g", price: 85 }] },
 
-      // SPICES & MASALA
-      { id: 'sp-1', category: 'Spices & Masala', name: 'Khada Masala', variants: [{ size: '50g', price: 95 }] },
-      { id: 'sp-2', category: 'Spices & Masala', name: 'Jiravan (Poha Masala)', variants: [{ size: '100g', price: 85 }] },
-      { id: 'sp-3', category: 'Spices & Masala', name: 'Pizza Masala', variants: [{ size: '50g', price: 95 }] },
-      { id: 'sp-4', category: 'Spices & Masala', name: 'Tea Masala', variants: [{ size: '50g', price: 95 }] },
-      { id: 'sp-5', category: 'Spices & Masala', name: 'Detox', variants: [{ size: '50g', price: 95 }] },
-      { id: 'sp-6', category: 'Spices & Masala', name: 'Special Ukali', variants: [{ size: '50g', price: 95 }] },
-      { id: 'sp-7', category: 'Spices & Masala', name: 'Achar Masala', variants: [{ size: '200g', price: 75 }] },
+      // SPICES & MASALA (7)
+      { id: 27, category: "Spices & Masala", name: "Khada Masala", variants: [{ size: "50g", price: 95 }] },
+      { id: 28, category: "Spices & Masala", name: "Jiravan (Poha Masala)", variants: [{ size: "100g", price: 85 }] },
+      { id: 29, category: "Spices & Masala", name: "Pizza Masala", variants: [{ size: "50g", price: 95 }] },
+      { id: 30, category: "Spices & Masala", name: "Tea Masala", variants: [{ size: "50g", price: 95 }] },
+      { id: 31, category: "Spices & Masala", name: "Detox", variants: [{ size: "50g", price: 95 }] },
+      { id: 32, category: "Spices & Masala", name: "Special Ukali", variants: [{ size: "50g", price: 95 }] },
+      { id: 33, category: "Spices & Masala", name: "Achar Masala", variants: [{ size: "200g", price: 75 }] },
 
-      // MUKHWAS
-      { id: 'mk-1', category: 'Mukhwas', name: 'Masala Mukhwas', variants: [{ size: '100g', price: 75 }] },
-      { id: 'mk-2', category: 'Mukhwas', name: 'Mukhwas Shouff', variants: [{ size: '100g', price: 55 }] },
-      { id: 'mk-3', category: 'Mukhwas', name: 'Mukhwas Aj-Tilli', variants: [{ size: '100g', price: 55 }] },
+      // MUKHWAS (3)
+      { id: 34, category: "Mukhwas", name: "Masala Mukhwas", variants: [{ size: "100g", price: 75 }] },
+      { id: 35, category: "Mukhwas", name: "Mukhwas Shouff", variants: [{ size: "100g", price: 55 }] },
+      { id: 36, category: "Mukhwas", name: "Mukhwas Aj-Tilli", variants: [{ size: "100g", price: 55 }] },
 
-      // ATTA
-      { id: 'at-1', category: 'Atta', name: 'Khichchu Chawal Papad Atta', variants: [{ size: '500g', price: 105 }] },
+      // ATTA (1)
+      { id: 37, category: "Atta", name: "Khichchu Chawal Papad Atta", variants: [{ size: "500g", price: 105 }] },
 
-      // KHARODI & KURDAI
-      { id: 'kk-1', category: 'Kharodi & Kurdai', name: 'Til Kurdai', variants: [{ size: '200g', price: 120 }] },
-      { id: 'kk-2', category: 'Kharodi & Kurdai', name: 'Wheat Kurdai', variants: [{ size: '200g', price: 120 }] },
-      { id: 'kk-3', category: 'Kharodi & Kurdai', name: 'Moong Vadi (500g)', variants: [{ size: '500g', price: 240 }] },
-      { id: 'kk-4', category: 'Kharodi & Kurdai', name: 'Moong Vadi (200g)', variants: [{ size: '200g', price: 120 }] },
+      // KHARODI & KURDAI (4)
+      { id: 38, category: "Kharodi & Kurdai", name: "Til Kurdai", variants: [{ size: "200g", price: 120 }] },
+      { id: 39, category: "Kharodi & Kurdai", name: "Wheat Kurdai", variants: [{ size: "200g", price: 120 }] },
+      { id: 40, category: "Kharodi & Kurdai", name: "Moong Vadi (500g)", variants: [{ size: "500g", price: 240 }] },
+      { id: 41, category: "Kharodi & Kurdai", name: "Moong Vadi (200g)", variants: [{ size: "200g", price: 120 }] },
 
-      // NATURAL PRODUCTS
-      { id: 'np-1', category: 'Natural Products', name: 'A2 Gir Cow Ghee', variants: [{ size: '1000g', price: 1800 }], badge: 'Pure Desi A2' },
-      { id: 'np-2', category: 'Natural Products', name: 'Jaggery (Gud)', variants: [{ size: '1000g', price: 100 }], badge: 'Chemical-Free' },
+      // NATURAL PRODUCTS (2)
+      { id: 42, category: "Natural Products", name: "A2 Gir Cow Ghee", variants: [{ size: "1000g", price: 1800 }] },
+      { id: 43, category: "Natural Products", name: "Jaggery (Gud)", variants: [{ size: "1000g", price: 100 }] },
 
-      // ACHARZ (Multi-pack size selection: 250g & 500g)
-      { id: 'ac-1', category: 'Acharz', name: 'Aam Chunda Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-2', category: 'Acharz', name: 'Aam Khatta Meetha Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-3', category: 'Acharz', name: 'Aam Hing Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-4', category: 'Acharz', name: 'Aam Methi Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-5', category: 'Acharz', name: 'Aam Mirchi Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-6', category: 'Acharz', name: 'Lal Mirchi Bharwa Achar', variants: [{ size: '250g', price: 120 }, { size: '500g', price: 210 }] },
-      { id: 'ac-7', category: 'Acharz', name: 'Hari Mirchi Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-8', category: 'Acharz', name: 'Nimbu Khatta Meetha Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-9', category: 'Acharz', name: 'Nimbu Namkeen Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-10', category: 'Acharz', name: 'Mixed Veg Achar', variants: [{ size: '250g', price: 105 }, { size: '500g', price: 185 }] },
-      { id: 'ac-11', category: 'Acharz', name: 'Haldi Achar', variants: [{ size: '250g', price: 120 }, { size: '500g', price: 210 }] },
-      { id: 'ac-12', category: 'Acharz', name: 'Gunda Achar', variants: [{ size: '250g', price: 120 }, { size: '500g', price: 210 }] },
-      { id: 'ac-13', category: 'Acharz', name: 'Kerda Achar', variants: [{ size: '250g', price: 135 }, { size: '500g', price: 230 }] },
+      // ACHARZ (8 products with multi-pack variants)
+      {
+        id: 44,
+        category: "Acharz",
+        name: "Aam Ka Achar",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "450g", price: 185 },
+          { size: "1 Kg", price: 380 }
+        ]
+      },
+      {
+        id: 45,
+        category: "Acharz",
+        name: "Oil-free Achar",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "450g", price: 185 },
+          { size: "1 Kg", price: 380 }
+        ]
+      },
+      {
+        id: 46,
+        category: "Acharz",
+        name: "Aam Gud Achar",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "450g", price: 185 },
+          { size: "1 Kg", price: 380 }
+        ]
+      },
+      {
+        id: 47,
+        category: "Acharz",
+        name: "Sweet Murabba",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "500g", price: 185 },
+          { size: "1 Kg", price: 345 }
+        ]
+      },
+      {
+        id: 48,
+        category: "Acharz",
+        name: "Chunda Chatak",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "500g", price: 185 },
+          { size: "1 Kg", price: 345 }
+        ]
+      },
+      {
+        id: 49,
+        category: "Acharz",
+        name: "Gunda Pickle",
+        variants: [
+          { size: "450g", price: 240 },
+          { size: "1 Kg", price: 475 }
+        ]
+      },
+      {
+        id: 50,
+        category: "Acharz",
+        name: "Sweet Limbo Pickle",
+        variants: [
+          { size: "200g", price: 85 },
+          { size: "450g", price: 185 },
+          { size: "1 Kg", price: 380 }
+        ]
+      },
+      {
+        id: 51,
+        category: "Acharz",
+        name: "Athana Mirch Pickle",
+        variants: [
+          { size: "200g", price: 105 },
+          { size: "450g", price: 220 },
+          { size: "1 Kg", price: 430 }
+        ]
+      }
     ];
 
-    const CATEGORIES = [
-      'All',
-      'Instant - Readymix',
-      'Papad',
-      'Chutneys',
-      'Upwas',
-      'Spices & Masala',
-      'Mukhwas',
-      'Atta',
-      'Kharodi & Kurdai',
-      'Natural Products',
-      'Acharz'
-    ];
+    let activeCategory = "All";
+    let searchQuery = "";
+    const selectedVariantIndex = {}; // productId -> index in variants
+    const cart = {}; // key: "productId:variantIndex" -> qty
 
-    const FREE_DELIVERY_THRESHOLD = 500;
-    const WHATSAPP_NUMBER = '919870415170';
+    const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
 
-    // Application State
-    let selectedCategory = 'All';
-    let searchQuery = '';
-    // Tracks active variant index per product (for multi-size products like Acharz)
-    const activeVariantIndex = {};
-    // Cart map: key = `${productId}__${variantIndex}` -> { productId, name, size, price, qty }
-    const cart = {};
-
-    // DOM Elements
-    const categoryPillsEl = document.getElementById('categoryPills');
-    const catalogContainerEl = document.getElementById('catalogContainer');
-    const emptyStateEl = document.getElementById('emptyState');
-    const searchInputEl = document.getElementById('searchInput');
-    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
-    const resetFiltersBtnEl = document.getElementById('resetFiltersBtn');
-
-    const orderBarEl = document.getElementById('orderBar');
-    const deliveryTextEl = document.getElementById('deliveryText');
-    const deliveryProgressEl = document.getElementById('deliveryProgress');
-    const cartCountBadgeEl = document.getElementById('cartCountBadge');
-    const cartSubtotalEl = document.getElementById('cartSubtotal');
-    const whatsappOrderBtnEl = document.getElementById('whatsappOrderBtn');
-    const clearCartBtnEl = document.getElementById('clearCartBtn');
-
-    const cartModalEl = document.getElementById('cartModal');
-    const toggleCartModalBtnEl = document.getElementById('toggleCartModalBtn');
-    const closeCartModalBtnEl = document.getElementById('closeCartModalBtn');
-    const cartModalItemsEl = document.getElementById('cartModalItems');
-    const modalDeliveryStatusEl = document.getElementById('modalDeliveryStatus');
-    const modalTotalAmountEl = document.getElementById('modalTotalAmount');
-    const modalWhatsappBtnEl = document.getElementById('modalWhatsappBtn');
-
-    // Render Category Pills
-    function renderCategoryPills() {
-      categoryPillsEl.innerHTML = CATEGORIES.map(cat => {
-        const isActive = selectedCategory === cat;
-        return `
-          <button
-            type="button"
-            data-cat="${cat}"
-            class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer ${
-              isActive
-                ? 'bg-forest text-cream border-forest shadow-sm'
-                : 'bg-parchment/85 text-forest border-gold/60 hover:bg-gold/25'
-            }"
-          >
-            ${cat}
-          </button>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedCategory = btn.getAttribute('data-cat');
-          renderCategoryPills();
-          renderCatalog();
-        });
-      });
+    function renderCategoryTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
     }
 
-    // Update Quantity in Cart
-    function updateCartQty(productId, variantIdx, delta) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-      const variant = product.variants[variantIdx];
-      const key = `${productId}__${variantIdx}`;
-
-      if (!cart[key]) {
-        if (delta > 0) {
-          cart[key] = {
-            productId,
-            name: product.name,
-            size: variant.size,
-            price: variant.price,
-            qty: delta
-          };
-        }
-      } else {
-        cart[key].qty += delta;
-        if (cart[key].qty <= 0) {
-          delete cart[key];
-        }
-      }
-
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
       renderCatalog();
-      updateOrderBar();
-      if (!cartModalEl.classList.contains('hidden')) {
-        renderCartModal();
-      }
     }
 
-    // Switch Active Variant (e.g., 250g <-> 500g on Acharz cards)
     function selectVariant(productId, variantIdx) {
-      activeVariantIndex[productId] = variantIdx;
+      selectedVariantIndex[productId] = variantIdx;
       renderCatalog();
     }
 
-    // Render Product Catalog Grouped by Category
+    function updateQty(productId, variantIdx, delta) {
+      const key = `${productId}:${variantIdx}`;
+      const next = (cart[key] || 0) + delta;
+      if (next <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = next;
+      }
+      renderCatalog();
+      updateCartBar();
+    }
+
     function renderCatalog() {
-      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const container = document.getElementById("catalogContainer");
+      const q = searchQuery.trim().toLowerCase();
 
       const filtered = PRODUCTS.filter(p => {
-        const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
-        const matchesQuery =
-          !normalizedQuery ||
-          p.name.toLowerCase().includes(normalizedQuery) ||
-          p.category.toLowerCase().includes(normalizedQuery);
-        return matchesCategory && matchesQuery;
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
       });
 
       if (filtered.length === 0) {
-        catalogContainerEl.innerHTML = '';
-        emptyStateEl.classList.remove('hidden');
+        container.innerHTML = `<div class="empty-state">No products found matching "${searchQuery}".</div>`;
         return;
       }
 
-      emptyStateEl.classList.add('hidden');
+      const grouped = {};
+      filtered.forEach(p => {
+        if (!grouped[p.category]) grouped[p.category] = [];
+        grouped[p.category].push(p);
+      });
 
-      // Group filtered products by category in original order
-      const orderedCategories = CATEGORIES.filter(c => c !== 'All');
-      const sectionsHtml = orderedCategories.map(cat => {
-        const items = filtered.filter(p => p.category === cat);
-        if (items.length === 0) return '';
+      container.innerHTML = Object.entries(grouped).map(([category, items]) => `
+        <section class="category-section">
+          <div class="category-header">${category}</div>
+          <div class="product-grid">
+            ${items.map(item => {
+              const vIdx = selectedVariantIndex[item.id] ?? 0;
+              const activeVar = item.variants[vIdx];
+              const cartKey = `${item.id}:${vIdx}`;
+              const qty = cart[cartKey] || 0;
 
-        const cardsHtml = items.map(product => {
-          const vIdx = activeVariantIndex[product.id] ?? 0;
-          const currentVariant = product.variants[vIdx];
-          const cartKey = `${product.id}__${vIdx}`;
-          const qty = cart[cartKey]?.qty || 0;
-          const hasMultipleSizes = product.variants.length > 1;
+              const variantUI = item.variants.length > 1
+                ? `<div class="variant-pills">
+                    ${item.variants.map((v, idx) => `
+                      <button
+                        type="button"
+                        class="variant-pill ${idx === vIdx ? 'active' : ''}"
+                        onclick="selectVariant(${item.id}, ${idx})"
+                      >${v.size}</button>
+                    `).join("")}
+                  </div>`
+                : `<div class="product-meta">Pack Size: ${activeVar.size}</div>`;
 
-          // Check if another size of this same product is in the cart
-          const otherSizesInCart = product.variants
-            .map((v, idx) => ({ size: v.size, qty: cart[`${product.id}__${idx}`]?.qty || 0, idx }))
-            .filter(x => x.idx !== vIdx && x.qty > 0);
-
-          return `
-            <div class="product-card bg-parchmentLight/95 border border-gold/60 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-3 ${qty > 0 ? 'ring-2 ring-forest/40 bg-parchment' : ''}">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-semibold text-sm sm:text-base text-forest leading-snug">
-                    ${product.name}
-                  </h3>
-                  ${product.badge ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-forest text-goldLight text-[10px] font-bold tracking-wide uppercase">${product.badge}</span>` : ''}
+              return `
+                <div class="product-card">
+                  <div class="product-info">
+                    <div class="product-name">${item.name}</div>
+                    ${variantUI}
+                    <div class="product-price">₹${activeVar.price}</div>
+                  </div>
+                  <div class="qty-control">
+                    ${qty === 0
+                      ? `<button class="add-btn" onclick="updateQty(${item.id}, ${vIdx}, 1)">+ Add</button>`
+                      : `<div class="stepper">
+                           <button onclick="updateQty(${item.id}, ${vIdx}, -1)">−</button>
+                           <span>${qty}</span>
+                           <button onclick="updateQty(${item.id}, ${vIdx}, 1)">+</button>
+                         </div>`
+                    }
+                  </div>
                 </div>
-
-                <!-- Pack Size Display or Multi-Size Selector -->
-                <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                  ${
-                    hasMultipleSizes
-                      ? product.variants.map((v, idx) => {
-                          const active = idx === vIdx;
-                          const vQty = cart[`${product.id}__${idx}`]?.qty || 0;
-                          return `
-                            <button
-                              type="button"
-                              onclick="selectVariant('${product.id}', ${idx})"
-                              class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                                active
-                                  ? 'bg-forest text-cream border-forest shadow-xs'
-                                  : 'bg-cream/80 text-forest border-gold/70 hover:bg-gold/20'
-                              }"
-                            >
-                              ${v.size} • ₹${v.price}${vQty > 0 ? ` (${vQty})` : ''}
-                            </button>
-                          `;
-                        }).join('')
-                      : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-cream/90 border border-gold/50 text-xs font-medium text-forest/90">
-                          Pack: <strong class="ml-1 font-semibold">${currentVariant.size}</strong>
-                        </span>`
-                  }
-                </div>
-
-                ${
-                  otherSizesInCart.length > 0
-                    ? `<p class="text-[11px] text-leaf font-medium mt-1.5">
-                        Also in cart: ${otherSizesInCart.map(o => `${o.size} × ${o.qty}`).join(', ')}
-                      </p>`
-                    : ''
-                }
-              </div>
-
-              <!-- Price + Add / Stepper Controls -->
-              <div class="pt-2 border-t border-gold/35 flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] uppercase tracking-wider text-forest/65 font-semibold block leading-none">Price</span>
-                  <span class="text-lg sm:text-xl font-extrabold text-forest">₹${currentVariant.price}</span>
-                </div>
-
-                <div class="no-print">
-                  ${
-                    qty === 0
-                      ? `<button
-                          type="button"
-                          onclick="updateCartQty('${product.id}', ${vIdx}, 1)"
-                          class="px-4 py-2 rounded-xl bg-forest hover:bg-forestDark active:scale-95 text-cream text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
-                        >
-                          + Add
-                        </button>`
-                      : `<div class="inline-flex items-center rounded-xl bg-forest text-cream border border-gold overflow-hidden shadow-xs">
-                          <button
-                            type="button"
-                            onclick="updateCartQty('${product.id}', ${vIdx}, -1)"
-                            aria-label="Decrease quantity"
-                            class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center font-bold text-base hover:bg-forestDark transition cursor-pointer"
-                          >
-                            −
-                          </button>
-                          <span class="px-2.5 text-xs sm:text-sm font-extrabold min-w-[1.75rem] text-center">
-                            ${qty}
-                          </span>
-                          <button
-                            type="button"
-                            onclick="updateCartQty('${product.id}', ${vIdx}, 1)"
-                            aria-label="Increase quantity"
-                            class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center font-bold text-base hover:bg-forestDark transition cursor-pointer"
-                          >
-                            +
-                          </button>
-                        </div>`
-                  }
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <section aria-label="${cat}">
-            <!-- Flyer-Style Category Plaque Header -->
-            <div class="flex items-center gap-3 mb-3.5">
-              <div class="inline-flex items-center gap-2 bg-parchment border-2 border-gold rounded-full px-4 py-1.5 shadow-xs">
-                <span class="text-gold text-xs">❖</span>
-                <h2 class="font-serifDisplay text-sm sm:text-base font-bold tracking-wider text-forest uppercase">
-                  ${cat}
-                </h2>
-                <span class="text-xs font-semibold text-leaf bg-cream/90 px-2 py-0.5 rounded-full border border-gold/40">
-                  ${items.length}
-                </span>
-              </div>
-              <div class="flex-1 h-[1.5px] bg-gradient-to-r from-gold/80 to-transparent"></div>
-            </div>
-
-            <!-- Responsive Product Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              ${cardsHtml}
-            </div>
-          </section>
-        `;
-      }).join('');
-
-      catalogContainerEl.innerHTML = sectionsHtml;
-    }
-
-    // Calculate Cart Totals
-    function getCartSummary() {
-      const items = Object.values(cart);
-      const totalItems = items.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-      return { items, totalItems, subtotal };
-    }
-
-    // Update Sticky Order Bar & Free Delivery Indicator
-    function updateOrderBar() {
-      const { totalItems, subtotal } = getCartSummary();
-
-      if (totalItems === 0) {
-        orderBarEl.classList.add('translate-y-full');
-        return;
-      }
-
-      orderBarEl.classList.remove('translate-y-full');
-      cartCountBadgeEl.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'}`;
-      cartSubtotalEl.textContent = `₹${subtotal}`;
-
-      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
-      const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
-      deliveryProgressEl.style.width = `${pct}%`;
-
-      if (remaining === 0) {
-        deliveryTextEl.innerHTML = '🎉 <strong class="text-cream">Unlocked FREE Delivery!</strong>';
-        deliveryProgressEl.classList.remove('bg-gold');
-        deliveryProgressEl.classList.add('bg-[#25D366]');
-      } else {
-        deliveryTextEl.innerHTML = `Add <strong class="text-cream">₹${remaining}</strong> more for <strong class="text-cream">FREE delivery</strong>`;
-        deliveryProgressEl.classList.add('bg-gold');
-        deliveryProgressEl.classList.remove('bg-[#25D366]');
-      }
-    }
-
-    // Render Cart Modal Contents
-    function renderCartModal() {
-      const { items, subtotal } = getCartSummary();
-
-      if (items.length === 0) {
-        cartModalEl.classList.add('hidden');
-        return;
-      }
-
-      cartModalItemsEl.innerHTML = Object.entries(cart).map(([key, item]) => {
-        const [productId, variantIdxStr] = key.split('__');
-        const variantIdx = parseInt(variantIdxStr, 10);
-        return `
-          <div class="pt-2 first:pt-0 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-forest truncate">${item.name}</p>
-              <p class="text-xs text-forest/75">${item.size} • ₹${item.price} each</p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="inline-flex items-center rounded-lg bg-forest text-cream border border-gold overflow-hidden">
-                <button
-                  type="button"
-                  onclick="updateCartQty('${productId}', ${variantIdx}, -1)"
-                  class="w-7 h-7 flex items-center justify-center font-bold hover:bg-forestDark"
-                >−</button>
-                <span class="px-2 text-xs font-bold">${item.qty}</span>
-                <button
-                  type="button"
-                  onclick="updateCartQty('${productId}', ${variantIdx}, 1)"
-                  class="w-7 h-7 flex items-center justify-center font-bold hover:bg-forestDark"
-                >+</button>
-              </div>
-              <span class="text-sm font-extrabold text-forest w-14 text-right">₹${item.price * item.qty}</span>
-            </div>
+              `;
+            }).join("")}
           </div>
-        `;
-      }).join('');
+        </section>
+      `).join("");
+    }
 
-      modalTotalAmountEl.textContent = `₹${subtotal}`;
-      if (subtotal >= FREE_DELIVERY_THRESHOLD) {
-        modalDeliveryStatusEl.innerHTML = '<span class="text-leaf font-bold">FREE Delivery Unlocked 🎉</span>';
+    function updateCartBar() {
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      Object.entries(cart).forEach(([key, qty]) => {
+        const [idStr, vIdxStr] = key.split(":");
+        const item = PRODUCTS.find(p => p.id === Number(idStr));
+        const variant = item?.variants[Number(vIdxStr)];
+        if (item && variant) {
+          totalItems += qty;
+          totalPrice += variant.price * qty;
+        }
+      });
+
+      document.getElementById("cartSummary").textContent = `${totalItems} Item${totalItems === 1 ? '' : 's'} • ₹${totalPrice}`;
+
+      const deliveryEl = document.getElementById("deliveryStatus");
+      if (totalPrice >= 500) {
+        deliveryEl.textContent = "🎉 Unlocked FREE Delivery Across India!";
       } else {
-        modalDeliveryStatusEl.textContent = `Add ₹${FREE_DELIVERY_THRESHOLD - subtotal} more for FREE delivery`;
+        deliveryEl.textContent = `Add ₹${500 - totalPrice} more for FREE Delivery`;
+      }
+
+      const waBtn = document.getElementById("whatsappBtn");
+      if (totalItems > 0) {
+        waBtn.classList.remove("disabled");
+      } else {
+        waBtn.classList.add("disabled");
       }
     }
 
-    // Generate Formatted WhatsApp Order Message & Open Link
     function sendWhatsAppOrder() {
-      const { items, totalItems, subtotal } = getCartSummary();
-      if (totalItems === 0) return;
+      let lines = ["*New Order — PURE ORGANIC*", ""];
+      let total = 0;
 
-      const lines = [
-        '🌿 *NEW ORDER — PURE ORGANIC* 🌿',
-        '--------------------------------',
-        ...items.map((item, i) => `${i + 1}. *${item.name}* (${item.size}) × ${item.qty} = ₹${item.price * item.qty}`),
-        '--------------------------------',
-        `*Total Items:* ${totalItems}`,
-        `*Order Subtotal:* ₹${subtotal}`,
-        subtotal >= FREE_DELIVERY_THRESHOLD
-          ? '*Delivery:* FREE Delivery Eligible ✅'
-          : `*Delivery:* Standard (Add ₹${FREE_DELIVERY_THRESHOLD - subtotal} more for FREE delivery)`,
-        '_Payment Term: 100% Advance Before Dispatch_',
-        '',
-        'Please confirm availability and share payment details.'
-      ];
+      Object.entries(cart).forEach(([key, qty]) => {
+        const [idStr, vIdxStr] = key.split(":");
+        const item = PRODUCTS.find(p => p.id === Number(idStr));
+        const variant = item?.variants[Number(vIdxStr)];
+        if (item && variant) {
+          const sub = variant.price * qty;
+          total += sub;
+          lines.push(`• ${item.name} (${variant.size}) × ${qty} = ₹${sub}`);
+        }
+      });
 
-      const encodedText = encodeURIComponent(lines.join('\n'));
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      lines.push("");
+      lines.push(`*Total Amount: ₹${total}*`);
+      lines.push(total >= 500 ? "✅ Eligible for FREE Delivery Across India" : "🚚 Delivery Across India (Standard Shipping)");
+      lines.push("Payment: 100% Advance Before Dispatch");
+
+      const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
     }
 
-    // Event Listeners
-    searchInputEl.addEventListener('input', (e) => {
+    document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      clearSearchBtnEl.classList.toggle('hidden', searchQuery.length === 0);
       renderCatalog();
     });
 
-    clearSearchBtnEl.addEventListener('click', () => {
-      searchQuery = '';
-      searchInputEl.value = '';
-      clearSearchBtnEl.classList.add('hidden');
-      renderCatalog();
-      searchInputEl.focus();
-    });
-
-    resetFiltersBtnEl.addEventListener('click', () => {
-      searchQuery = '';
-      searchInputEl.value = '';
-      clearSearchBtnEl.classList.add('hidden');
-      selectedCategory = 'All';
-      renderCategoryPills();
-      renderCatalog();
-    });
-
-    clearCartBtnEl.addEventListener('click', () => {
-      Object.keys(cart).forEach(k => delete cart[k]);
-      renderCatalog();
-      updateOrderBar();
-      cartModalEl.classList.add('hidden');
-    });
-
-    whatsappOrderBtnEl.addEventListener('click', sendWhatsAppOrder);
-    modalWhatsappBtnEl.addEventListener('click', sendWhatsAppOrder);
-
-    toggleCartModalBtnEl.addEventListener('click', () => {
-      renderCartModal();
-      cartModalEl.classList.remove('hidden');
-    });
-
-    closeCartModalBtnEl.addEventListener('click', () => {
-      cartModalEl.classList.add('hidden');
-    });
-
-    cartModalEl.addEventListener('click', (e) => {
-      if (e.target === cartModalEl) {
-        cartModalEl.classList.add('hidden');
-      }
-    });
-
-    // Initial Render
-    renderCategoryPills();
+    renderCategoryTabs();
     renderCatalog();
+    updateCartBar();
   </script>
 </body>
 </html>
